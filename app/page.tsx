@@ -34,19 +34,19 @@ const translations = {
         categories: [
           {
             name: "Frontend",
-            skills: ["React", "React Native", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Vue.js", "jQuery", "Tailwind CSS", "Bootstrap", "Material UI"],
+            skills: ["React", "React Native", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "jQuery", "Tailwind CSS", "Bootstrap", "Material UI", "Android", 'iOS'],
           },
           {
             name: "Backend",
-            skills: ["Node.js", "Express.js", "RESTful APIs", "Socket.io", "JWT", "MyBatis", "Bcryptjs"],
+            skills: ["Node.js", "Express.js", "RESTful APIs", "Socket.io", "JWT", "Bcryptjs"],
           },
           {
             name: "Database",
-            skills: ["MongoDB", "PostgreSQL", "MySQL", "MariaDB", "Redis"],
+            skills: ["MongoDB", "PostgreSQL", "MySQL",],
           },
           {
             name: "Tools & DevOps",
-            skills: ["Git", "Jenkins", "CodePush", "Branch.io", "GA", "Linux", "DNS", "ShellJS"],
+            skills: ["Git",  "CodePush", "Branch.io", "GA", "Linux", "DNS", "ShellJS", "XCode", "Android Studio"],
           },
         ],
       },
@@ -192,15 +192,23 @@ const translations = {
         type: "contact",
         title: "Get In Touch",
         contact: {
-          email: "eis**********@gmail.com",
-          phone: "010-****-8288",
+          email: "eislombek9599@gmail.com",
+          phone: "010-2308-8288",
           location: "Seoul, Gwangjin-gu, South Korea",
           portfolio: "https://digitalnutrition.info/",
           app: "https://limh6.app.link/SM6u5mONUTb",
-          demo: "https://mobile-app-development-two.vercel.app/",
+          demo: "https://limh6.app.link/SM6u5mONUTb",
         },
       },
     ],
+    contactLabels: {
+      email: "Email",
+      phone: "Phone",
+      location: "Location",
+      website: "Website",
+      demo: "App Demo",
+      portfolio: "Portfolio Links",
+    },
     navigation: {
       previous: "Previous",
       next: "Next",
@@ -397,6 +405,14 @@ const translations = {
         },
       },
     ],
+    contactLabels: {
+      email: "이메일",
+      phone: "전화번호",
+      location: "지역",
+      website: "웹사이트",
+      demo: "앱 데모",
+      portfolio: "포트폴리오 링크",
+    },
     navigation: {
       previous: "이전",
       next: "다음",
@@ -540,35 +556,59 @@ export default function PresentationPage() {
                   <div className="flex items-center gap-3 md:gap-4 bg-purple-50 p-3 md:p-4 rounded-lg">
                     <Mail className="w-6 h-6 md:w-8 md:h-8 text-purple-600 flex-shrink-0" />
                     <div className="text-left">
-                      <p className="text-xs md:text-sm text-slate-500">Email</p>
-                      <p className="text-sm md:text-lg font-medium text-slate-900 break-all">{slide.contact?.email}</p>
+                      <p className="text-xs md:text-sm text-slate-500">
+                        {translations[language].contactLabels.email}
+                      </p>
+                      <p className="text-sm md:text-lg font-medium text-slate-900 break-all">
+                        {slide.contact?.email}
+                      </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 md:gap-4 bg-blue-50 p-3 md:p-4 rounded-lg">
                     <Phone className="w-6 h-6 md:w-8 md:h-8 text-blue-600 flex-shrink-0" />
                     <div className="text-left">
-                      <p className="text-xs md:text-sm text-slate-500">Phone</p>
+                      <p className="text-xs md:text-sm text-slate-500">
+                        {translations[language].contactLabels.phone}
+                      </p>
                       <p className="text-sm md:text-lg font-medium text-slate-900">{slide.contact?.phone}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 md:gap-4 bg-green-50 p-3 md:p-4 rounded-lg md:col-span-2">
                     <MapPin className="w-6 h-6 md:w-8 md:h-8 text-green-600 flex-shrink-0" />
                     <div className="text-left">
-                      <p className="text-xs md:text-sm text-slate-500">Location</p>
+                      <p className="text-xs md:text-sm text-slate-500">
+                        {translations[language].contactLabels.location}
+                      </p>
                       <p className="text-sm md:text-lg font-medium text-slate-900">{slide.contact?.location}</p>
                     </div>
                   </div>
                   <div className="md:col-span-2 mt-2 md:mt-4">
-                    <p className="text-xs md:text-sm text-slate-500 mb-2">Portfolio Links</p>
+                    <p className="text-xs md:text-sm text-slate-500 mb-2">
+                      {translations[language].contactLabels.portfolio}
+                    </p>
                     <div className="flex flex-wrap gap-2 justify-center">
-                      <Badge className="bg-purple-600 hover:bg-purple-700 text-xs md:text-sm">
-                        <Globe className="w-3 h-3 md:w-4 md:h-4 mr-1" />
-                        Website
-                      </Badge>
-                      <Badge className="bg-blue-600 hover:bg-blue-700 text-xs md:text-sm">
-                        <Globe className="w-3 h-3 md:w-4 md:h-4 mr-1" />
-                        App Demo
-                      </Badge>
+                      <a
+                        href={slide.contact?.portfolio}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-transform hover:scale-105"
+                      >
+                        <Badge className="bg-purple-600 hover:bg-purple-700 text-xs md:text-sm cursor-pointer border-none">
+                          <Globe className="w-3 h-3 md:w-4 md:h-4 mr-1" />
+                          {translations[language].contactLabels.website}
+                        </Badge>
+                      </a>
+                      <a
+                        href={slide.contact?.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-transform hover:scale-105"
+                      >
+                        <Badge className="bg-blue-600 hover:bg-blue-700 text-xs md:text-sm cursor-pointer border-none">
+                          <Globe className="w-3 h-3 md:w-4 md:h-4 mr-1" />
+                          {translations[language].contactLabels.demo}
+                        </Badge>
+                      </a>
                     </div>
                   </div>
                 </div>
